@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.28)
 include(cmake/LLVMToolchain.cmake)
-project(Bytr VERSION 0.1 LANGUAGES C CXX)
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" bytr_version LIMIT_COUNT 1)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS VERSION)
+project(Bytr VERSION "${bytr_version}" LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -8,8 +10,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_SCAN_FOR_MODULES ON)
 
-find_package(LLVM REQUIRED CONFIG HINTS "${LLVM_ROOT}/lib/cmake/llvm")
-find_package(Clang REQUIRED CONFIG HINTS "${LLVM_DIR}/../clang")
+find_package(LLVM REQUIRED CONFIG PATHS "${LLVM_ROOT}/lib/cmake/llvm" NO_DEFAULT_PATH)
+find_package(Clang REQUIRED CONFIG PATHS "${LLVM_ROOT}/lib/cmake/clang" "${LLVM_DIR}/../clang" NO_DEFAULT_PATH)
 if(LLVM_VERSION_MAJOR LESS 18 OR NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang" OR
    NOT CMAKE_CXX_COMPILER_VERSION MATCHES "^${LLVM_VERSION_MAJOR}\\.")
     message(FATAL_ERROR "Use matching LLVM/Clang 18+ tools and libraries. Configure with --fresh -DLLVM_ROOT=<prefix>.")
@@ -51,6 +53,14 @@ else()
     add_library(bytr_clang MODULE)
     target_link_libraries(bytr_clang PRIVATE clang-cpp LLVM)
     set(toolchain "$<TARGET_FILE:clang-cpp>")
+    set(llvm_rpath "$<TARGET_FILE_DIR:clang-cpp>;$<TARGET_FILE_DIR:LLVM>")
+    # LLVM's CMake exports and -print-resource-dir resolve Homebrew's opt
+    # symlink. Keep that stable prefix across compatible patch upgrades.
+    if(IS_SYMLINK "${LLVM_ROOT}" AND IS_DIRECTORY "${LLVM_ROOT}/lib/clang/${LLVM_VERSION_MAJOR}")
+        set(llvm_rpath "${LLVM_ROOT}/lib")
+        set(toolchain "${llvm_rpath}/$<TARGET_FILE_NAME:clang-cpp>")
+        set(resource_dir "${llvm_rpath}/clang/${LLVM_VERSION_MAJOR}")
+    endif()
 endif()
 target_sources(bytr_clang
     PRIVATE
@@ -90,30 +100,46 @@ else()
     target_link_libraries(bytr-core PRIVATE ${CMAKE_DL_LIBS})
 endif()
 target_compile_options(bytr-core PRIVATE -Wall -Wextra -Wpedantic)
-target_compile_definitions(bytr-core PRIVATE BYTR_MODULE="$<TARGET_FILE:bytr_clang>"
-    BYTR_TOOLCHAIN="${toolchain}" BYTR_VERSION="${LLVM_PACKAGE_VERSION}")
+target_compile_definitions(bytr-core PRIVATE BYTR_TOOLCHAIN="${toolchain}" BYTR_VERSION="${LLVM_PACKAGE_VERSION}")
 
 add_executable(bytr src/main.cpp src/view.cpp)
 target_sources(bytr PRIVATE FILE_SET CXX_MODULES FILES
     src/terminal.cppm src/theme.cppm src/view.cppm)
 if(WIN32)
-    target_sources(bytr PRIVATE src/bytr.manifest)
+    configure_file(src/bytr.manifest.in bytr.manifest @ONLY)
+    target_sources(bytr PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/bytr.manifest")
     target_include_directories(bytr SYSTEM PRIVATE ${LLVM_INCLUDE_DIRS})
     target_link_libraries(bytr PRIVATE LLVMSupport)
 endif()
 target_link_libraries(bytr PRIVATE bytr-core)
+target_compile_definitions(bytr PRIVATE BYTR_APP_VERSION="${PROJECT_VERSION}")
 target_compile_options(bytr PRIVATE -Wall -Wextra -Wpedantic)
 
 # A parent project linking bytr-core owns its tests and target names.
 if(NOT PROJECT_IS_TOP_LEVEL)
+    # A bytr-core consumer can put its executable anywhere in its build tree.
+    if(NOT WIN32)
+        target_compile_definitions(bytr-core PRIVATE BYTR_MODULE="$<TARGET_FILE:bytr_clang>")
+    endif()
     return()
+endif()
+
+install(TARGETS bytr RUNTIME DESTINATION bin)
+if(NOT WIN32)
+    set(plugin_dir libexec/bytr)
+    target_compile_definitions(bytr-core PRIVATE
+        BYTR_PLUGIN="$<TARGET_FILE_NAME:bytr_clang>" BYTR_PLUGIN_DIR="../${plugin_dir}")
+    set_target_properties(bytr_clang PROPERTIES INSTALL_RPATH "${llvm_rpath}")
+    install(TARGETS bytr_clang LIBRARY DESTINATION ${plugin_dir})
 endif()
 
 include(CTest)
 if(BUILD_TESTING)
+    add_test(NAME version COMMAND bytr --version)
+    set_tests_properties(version PROPERTIES PASS_REGULAR_EXPRESSION "bytr ${PROJECT_VERSION}")
     add_subdirectory(sample)
     find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
-    set(bytr_tests cache project optimize modules watch)
+    set(bytr_tests cache project optimize modules watch install)
     if(UNIX)
         list(APPEND bytr_tests terminal)
     endif()

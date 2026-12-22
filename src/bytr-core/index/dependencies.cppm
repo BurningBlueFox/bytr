@@ -97,9 +97,9 @@ export string toolchainContext() {
     Writer w;
     w.put(schema);
     w.text(BYTR_VERSION);
-    for (const char* path : {BYTR_MODULE, BYTR_TOOLCHAIN}) {
-        w.text(path);
-        w.put(stamp(nativePath(path)).value_or(Stamp{}));
+    for (const auto& path : {files::backendPath(), nativePath(BYTR_TOOLCHAIN)}) {
+        w.text(pathText(path));
+        w.put(stamp(path).value_or(Stamp{}));
     }
     for (auto k : {"PATH", "SDKROOT", "MACOSX_DEPLOYMENT_TARGET", "DEVELOPER_DIR", "CPATH", "CPLUS_INCLUDE_PATH",
                    "C_INCLUDE_PATH", "INCLUDE", "VCToolsInstallDir", "WindowsSdkDir", "WindowsSDKVersion",

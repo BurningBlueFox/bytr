@@ -68,6 +68,7 @@ Coordinates are one-based rows and UTF-8 byte columns in saved files.
 --refresh        force analysis, replacing the cached snapshot
 --no-cache       bypass layout reads and writes (supply project --build-dir)
 --line 64|128    --bits 128|256|512    --page 4096|16384|2097152
+--version        print the Bytr version
 --help           show usage and shortcuts
 
 )";
@@ -103,6 +104,7 @@ Options parse(int argc, char** argv) {
         };
         if (a == "--") { while (++i < argc) r.flags.emplace_back(argv[i]); break; }
         if (a == "--help" || a == "-h") { std::cout << help << keys << '\n'; std::exit(0); }
+        else if (a == "--version") { std::cout << "bytr " BYTR_APP_VERSION "\n"; std::exit(0); }
         else if (a == "index" && arg.empty()) r.index = true;
         else if (a == "--build-dir") r.buildDir = next();
         else if (a == "--root") root = next();

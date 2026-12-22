@@ -27,6 +27,9 @@ module;
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#ifdef __APPLE__
+#include <mach-o/dyld.h>
+#endif
 #endif
 
 export module bytr.files;
@@ -35,6 +38,33 @@ import bytr.model;
 namespace bytr::files {
 namespace fs = std::filesystem;
 using std::runtime_error, std::uint64_t;
+
+// The cache must stamp the same file as the loader, even when launched via
+// a symlink. Windows links the backend directly into the executable.
+export fs::path backendPath() {
+#ifdef _WIN32
+    std::wstring path(32768, L'\0');
+    auto n = GetModuleFileNameW(nullptr, path.data(), DWORD(path.size()));
+    if (!n || n >= path.size()) throw runtime_error("Cannot locate executable");
+    path.resize(n);
+    return path;
+#elif defined(BYTR_MODULE)
+    return BYTR_MODULE;
+#else
+#ifdef __APPLE__
+    std::uint32_t n = 0;
+    _NSGetExecutablePath(nullptr, &n);
+    string path(n, '\0');
+    if (_NSGetExecutablePath(path.data(), &n)) throw runtime_error("Cannot locate executable");
+    auto bin = fs::canonical(path.c_str()).parent_path();
+#else
+    auto bin = fs::canonical("/proc/self/exe").parent_path();
+#endif
+    auto sibling = bin / BYTR_PLUGIN;
+    if (fs::is_regular_file(sibling)) return sibling; // Build tree
+    return (bin / BYTR_PLUGIN_DIR / BYTR_PLUGIN).lexically_normal();
+#endif
+}
 
 #ifdef _WIN32
 // All cached paths and source coordinates use UTF-8. Only native file calls

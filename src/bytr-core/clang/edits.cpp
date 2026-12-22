@@ -51,7 +51,8 @@ string fieldRanges(const CXXRecordDecl* d, const vector<unsigned>& expansions, v
         if (f->hasAttrs()) return "field attributes";
         if (f->hasInClassInitializer()) {
             auto* init = f->getInClassInitializer();
-            if (!init || init->isValueDependent() || init->HasSideEffects(ctx) || !init->isConstantInitializer(ctx))
+            if (!init || init->isValueDependent() || init->HasSideEffects(ctx) ||
+                !init->isConstantInitializer(ctx, /*ForRef=*/false))
                 return "order-sensitive field initializer";
         }
         auto first = f->getBeginLoc(), last = f->getEndLoc();

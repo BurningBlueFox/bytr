@@ -202,8 +202,9 @@ class Session {
     bool showHelp = false;
     std::optional<string> reloadError;
     struct Review {
+        explicit Review(bool all) : all(all) {}
         Plan plan;
-        bool all = false;
+        bool all;
         int scroll = 0;
         string error;
         bool canApply() const { return plan.files() && !plan.applied && error.empty(); }
@@ -257,8 +258,7 @@ class Session {
         for (int i = 0; i < displayed.w; ++i) displayed.cells[i].ch.clear();
     }
     void planEdits(bool all) {
-        auto& page = preview.emplace();
-        page.all = all;
+        auto& page = preview.emplace(all);
         try {
             std::optional<unsigned> recordId;
             if (!all) {

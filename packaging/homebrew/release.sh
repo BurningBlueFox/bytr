@@ -3,7 +3,7 @@
 set -euo pipefail
 
 version=$(<VERSION)
-[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid VERSION" >&2; exit 1; }
+[[ $version =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || { echo "Invalid VERSION" >&2; exit 1; }
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
@@ -36,8 +36,16 @@ git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git fetch origin main --tags
 if [[ $(git rev-parse HEAD) != $(git rev-parse origin/main) ]]; then
-    echo "A newer commit is on main. Skipping this older run."
-    exit 0
+    # A failed job may already have pushed its single, tagged VERSION bump.
+    if [[ $(git rev-parse origin/main^) == $(git rev-parse HEAD) &&
+          $(git diff --name-only HEAD origin/main) == VERSION &&
+          $(git tag --points-at origin/main) == "v$(git show origin/main:VERSION)" ]]; then
+        git checkout --detach origin/main
+        version=$(<VERSION)
+    else
+        echo "A newer commit is on main. Skipping this older run."
+        exit 0
+    fi
 fi
 
 # A rerun on an already-tagged commit repairs the release or tap without a bump.

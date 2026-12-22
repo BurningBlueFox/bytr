@@ -6,7 +6,7 @@
 
 **Inspect C++ object layouts and reduce padding in your terminal.** Bytr uses Clang to show the size and offset of each field. Follow a field as it moves, compare the two layouts and preview source changes for one type or the whole project.
 
-[Build](#build-and-try-it) · [Try the demo](#try-a-reorder) · [Compiler support](#compiler-support) · [Inspect a project](#inspect-a-project) · [Shortcuts](#navigation) · [How it works](#how-it-works) · [License](#license)
+[Install](#install-with-homebrew) · [Build](#build-and-try-it) · [Try the demo](#try-a-reorder) · [Compiler support](#compiler-support) · [Inspect a project](#inspect-a-project) · [Shortcuts](#navigation) · [How it works](#how-it-works) · [License](#license)
 
 ![Bytr highlights speed moving from byte 20 to byte 8 as game::Particle shrinks from 32 bytes to 16](docs/captures/layout.svg)
 
@@ -18,6 +18,17 @@ The five fields in this `game::Particle` occupy 16 bytes. In the original order,
 | Reordered | 16 B | 2 | 4 | 256 |
 
 These counts assume an aligned start and include only whole objects. They measure byte capacity. Actual performance depends on the code that uses the data.
+
+## Install with Homebrew
+
+```sh
+brew install burningbluefox/tap/bytr
+bytr --version
+```
+
+The [Bytr tap](https://github.com/BurningBlueFox/homebrew-tap) installs LLVM and builds Bytr from the [release source](https://github.com/BurningBlueFox/bytr/releases/latest). On macOS, install Xcode Command Line Tools first. To update, run `brew update` followed by `brew upgrade burningbluefox/tap/bytr`.
+
+Try a standalone header from your project with `bytr path/to/header.hpp` or [index a project](#inspect-a-project). Bytr only writes source files when you confirm a reorder or use `-optimize` without `--dry-run`.
 
 ## Build and try it
 
@@ -37,7 +48,7 @@ cmake --build --preset macos
 ctest --preset macos
 ```
 
-Run `./build/bytr` on macOS and Linux or `./build/bytr.exe` on Windows. Keep the build tree and LLVM installation in place. On macOS and Linux the executable loads a compiler plugin from the build tree. Windows links the backend into the executable.
+Run `./build/bytr` on macOS and Linux or `./build/bytr.exe` on Windows. To install outside the build tree, run `cmake --install build --prefix /path/to/prefix` and add the prefix's `bin` directory to your `PATH`. Keep the LLVM installation in place. On macOS and Linux, CMake installs the private Clang plugin under `libexec/bytr`. Windows links the backend into the executable.
 
 <details>
 <summary>Toolchain selection and build options</summary>
@@ -105,7 +116,7 @@ The compiler named in the database is never executed. The target shown by Bytr i
 
 ## Inspect a project
 
-Run Bytr as a separate developer tool. Your application needs no Bytr headers, libraries or runtime changes. The commands below assume Bytr's own `build/` directory is on your `PATH`. You can also use the absolute path to the executable.
+Run Bytr as a separate developer tool. Your application needs no Bytr headers, libraries or runtime changes. The commands below assume `bytr` is on your `PATH`. You can also use the absolute path to the executable.
 
 From your project's root, point Bytr at the directory containing `compile_commands.json`. If you already have this file, skip the first command. CMake can [export the database](https://cmake.org/cmake/help/latest/variable/CMAKE_EXPORT_COMPILE_COMMANDS.html) with Ninja or a Makefile generator.
 
@@ -306,6 +317,14 @@ On macOS and Linux, `$XDG_CACHE_HOME/bytr` takes precedence when set. See the [b
 **Thiago Leão** created Bytr, designed its workflow and directed the split between the terminal and `bytr-core`. Development included AI assistance from OpenAI Codex for implementation and testing.
 
 For a bug report or change request, include a small reproducible example, your platform and compiler, and the behavior you expected. Remove private code, paths and build flags before sharing. For a code change, run the [build and test commands](#build-and-try-it) and include a regression test where possible.
+
+### Releases
+
+The [build and release workflow](.github/workflows/build.yml) tests the Homebrew formula on pull requests. After a merge into `main`, the [publisher](packaging/homebrew/release.sh) waits for the Homebrew install test and macOS suite, tags the release, uploads a source archive to GitHub and updates the tap with its SHA-256 checksum. Linux and Windows run separate checks.
+
+The first release uses [VERSION](VERSION) as written. Subsequent merges automatically increment the patch number and commit the new version to `main`. For a minor or major release, set a higher version in the PR. Direct pushes run checks only. To publish manually or recover an interrupted release, choose **Actions → Build and release → Run workflow**, select `main` and enable publishing. Running it again on a tagged commit reuses the version.
+
+Only the publish job uses `HOMEBREW_TAP_DEPLOY_KEY`, a write-enabled deploy key for the tap. The repository's GitHub Actions token writes tags, releases and version commits in Bytr.
 
 ## License
 

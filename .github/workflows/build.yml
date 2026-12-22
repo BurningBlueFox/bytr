@@ -15,11 +15,11 @@ permissions:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_dispatch' || !inputs.publish
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-15, preset: macos }
           - { os: ubuntu-24.04, preset: linux }
           - { os: windows-2022, preset: windows }
     runs-on: ${{ matrix.os }}
@@ -27,11 +27,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install LLVM on macOS
-        if: runner.os == 'macOS'
-        run: |
-          brew install ninja llvm
-          echo "LLVM_ROOT=$(brew --prefix llvm)" >> "$GITHUB_ENV"
       - name: Install LLVM on Linux
         if: runner.os == 'Linux'
         run: |
@@ -61,6 +56,8 @@ jobs:
 
   homebrew:
     runs-on: macos-15
+    env:
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
     permissions:
       contents: read
       pull-requests: read
@@ -72,6 +69,11 @@ jobs:
           persist-credentials: false
       - name: Install and test the formula from this commit
         run: bash packaging/homebrew/release.sh test
+      - name: Run the full macOS suite with the same LLVM
+        run: |
+          cmake --preset macos -DLLVM_ROOT="$(brew --prefix llvm)"
+          cmake --build --preset macos --parallel 3
+          ctest --preset macos
       # Check the actual merge commit on main. Fork PRs never receive write credentials.
       - name: Identify a merged PR
         id: pr
@@ -84,7 +86,7 @@ jobs:
           echo "merged=$merged" >> "$GITHUB_OUTPUT"
 
   publish:
-    needs: [build, homebrew]
+    needs: homebrew
     if: >-
       github.repository == 'BurningBlueFox/bytr' && github.ref == 'refs/heads/main' &&
       (needs.homebrew.outputs.merged == 'true' || (github.event_name == 'workflow_dispatch' && inputs.publish))

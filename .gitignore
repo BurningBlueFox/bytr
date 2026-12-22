@@ -1,0 +1,11 @@
+/build*/
+/sample/build*/
+/.cache/
+/__cmake_systeminformation/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Local Stride prototype and early UI mockups
+/prototype/
+/design/

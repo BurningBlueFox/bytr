@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="108" viewBox="0 0 360 108" role="img" aria-labelledby="title">
+  <title id="title">Bytr</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      #wordmark { fill: #e6edf5 }
+    }
+  </style>
+  <g transform="translate(13 -2)">
+    <path fill="#0d8e80" d="M0 36 22 14H52L68 30H104V42L98 48H86L79 56 72 48H64L57 56 50 48H26L98 76 88 86H30L0 56Z"/>
+    <path fill="#54deb2" d="M0 36 22 14H52L68 30H104L92 42H26L0 56Z"/>
+    <path fill="#0e666e" d="M0 56 26 48 98 76 88 86Z"/>
+    <path fill="#132f42" d="M26 22H38V34H26Z"/>
+    <path fill="#518ff1" d="M93 53H110V70H93Z"/>
+  </g>
+  <g id="wordmark" fill="#13243a" transform="translate(141 4)">
+    <path fill-rule="evenodd" d="M0 8H14V34C17 30 22 27 29 27C42 27 50 37 50 53S42 79 29 79C22 79 17 76 13 71V78H0ZM14 55C14 63 18 68 25 68S36 63 36 53 32 38 25 38 14 43 14 51Z"/>
+    <path d="M54 28H69L81 64 92 28H107L87 83Q83 96 70 96H59V85H68Q73 85 75 78Z"/>
+    <path d="M123 14H137V28H155V39H137V60Q137 66 144 66H155V78H142Q123 78 123 60V39H111V28H123Z"/>
+    <path d="M168 28H182V38Q187 27 200 27H206V41H198Q182 41 182 57V78H168Z"/>
+  </g>
+</svg>

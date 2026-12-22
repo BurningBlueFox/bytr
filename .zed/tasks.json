@@ -1,0 +1,42 @@
+[
+  {
+    "label": "Bytr: inspect at cursor",
+    "command": "sh",
+    "args": [".zed/bytr.sh"],
+    "env": {
+      "BYTR_ROOT": "$ZED_WORKTREE_ROOT",
+      "BYTR_FILE": "$ZED_FILE",
+      "BYTR_ROW": "$ZED_ROW",
+      "BYTR_COLUMN": "$ZED_COLUMN"
+    },
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "current",
+    "reveal": "always",
+    "show_command": false,
+    "show_summary": false,
+    "allow_concurrent_runs": true
+  },
+  {
+    "label": "Bytr: build and index sample",
+    "command": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build && ./build/bytr index --build-dir build",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "reveal": "always"
+  },
+  {
+    "label": "Bytr: find type",
+    "command": "./build/bytr",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "current",
+    "show_summary": false,
+    "show_command": false,
+    "reveal": "always"
+  },
+  {
+    "label": "Bytr: watch index",
+    "command": "./build/bytr index --build-dir build --watch",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "save": "all",
+    "use_new_terminal": true
+  }
+]

@@ -1,0 +1,49 @@
+name: Native builds
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, preset: macos }
+          - { os: ubuntu-24.04, preset: linux }
+          - { os: windows-2022, preset: windows }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LLVM on macOS
+        if: runner.os == 'macOS'
+        run: |
+          brew install ninja llvm
+          echo "LLVM_ROOT=$(brew --prefix llvm)" >> "$GITHUB_ENV"
+      - name: Install LLVM on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build clang-18 clang-tools-18 llvm-18-dev libclang-18-dev libclang-cpp18-dev
+          echo "LLVM_ROOT=/usr/lib/llvm-18" >> "$GITHUB_ENV"
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+        with:
+          arch: x64
+      - name: Install Windows LLVM development archive
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $name = 'clang+llvm-22.1.3-x86_64-pc-windows-msvc'
+          $archive = "$env:RUNNER_TEMP\llvm.tar.xz"
+          curl.exe -fL --retry 3 "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.3/$name.tar.xz" -o $archive
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne 'f2d7d200f72c83880aa2c1c00f6b6a67d0ea607ea663dafbd0cb2db6e2819ed0') {
+            throw 'LLVM archive checksum mismatch'
+          }
+          tar -xf $archive -C $env:RUNNER_TEMP
+          if ($LASTEXITCODE) { throw 'LLVM extraction failed' }
+          "LLVM_ROOT=$env:RUNNER_TEMP\$name" >> $env:GITHUB_ENV
+      - run: cmake --preset ${{ matrix.preset }}
+      - run: cmake --build --preset ${{ matrix.preset }} --parallel 3
+      - run: ctest --preset ${{ matrix.preset }}

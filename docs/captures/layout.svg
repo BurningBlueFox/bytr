@@ -1,0 +1,339 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="504" font-family="Menlo,DejaVu Sans Mono,monospace" font-size="16" xml:space="preserve">
+<rect x="0" y="0" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="10" y="0" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<text x="10" y="16" fill="rgb(104, 227, 185)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">›</text>
+<rect x="20" y="0" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="30" y="0" width="40" height="21" fill="rgb(16, 21, 29)"/>
+<text x="30" y="16" fill="rgb(230, 237, 245)" font-weight="bold" textLength="40" lengthAdjust="spacingAndGlyphs">bytr</text>
+<rect x="70" y="0" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="80" y="0" width="140" height="21" fill="rgb(16, 21, 29)"/>
+<text x="80" y="16" fill="rgb(129, 183, 255)" font-weight="bold" textLength="140" lengthAdjust="spacingAndGlyphs">game::Particle</text>
+<rect x="220" y="0" width="250" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="470" y="0" width="240" height="21" fill="rgb(16, 21, 29)"/>
+<text x="470" y="16" fill="rgb(137, 157, 179)" textLength="240" lengthAdjust="spacingAndGlyphs">arm64-apple-macosx27.3.0</text>
+<rect x="710" y="0" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="730" y="0" width="10" height="21" fill="rgb(34, 50, 71)"/>
+<rect x="740" y="0" width="40" height="21" fill="rgb(34, 50, 71)"/>
+<text x="740" y="16" fill="rgb(195, 165, 255)" font-weight="bold" textLength="40" lengthAdjust="spacingAndGlyphs">Game</text>
+<rect x="780" y="0" width="10" height="21" fill="rgb(34, 50, 71)"/>
+<rect x="790" y="0" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="21" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="10" y="21" width="780" height="21" fill="rgb(16, 21, 29)"/>
+<text x="10" y="37" fill="rgb(55, 73, 93)" textLength="780" lengthAdjust="spacingAndGlyphs">──────────────────────────────────────────────────────────────────────────────</text>
+<rect x="790" y="21" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="42" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="10" y="42" width="80" height="21" fill="rgb(16, 21, 29)"/>
+<text x="10" y="58" fill="rgb(230, 237, 245)" font-weight="bold" textLength="80" lengthAdjust="spacingAndGlyphs">Declared</text>
+<rect x="90" y="42" width="370" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="460" y="42" width="330" height="21" fill="rgb(16, 21, 29)"/>
+<text x="460" y="58" fill="rgb(170, 185, 202)" textLength="20" lengthAdjust="spacingAndGlyphs">32</text>
+<text x="490" y="58" fill="rgb(170, 185, 202)" textLength="10" lengthAdjust="spacingAndGlyphs">B</text>
+<text x="520" y="58" fill="rgb(170, 185, 202)" textLength="10" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="550" y="58" fill="rgb(170, 185, 202)" textLength="50" lengthAdjust="spacingAndGlyphs">align</text>
+<text x="610" y="58" fill="rgb(170, 185, 202)" textLength="10" lengthAdjust="spacingAndGlyphs">8</text>
+<text x="640" y="58" fill="rgb(170, 185, 202)" textLength="10" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="670" y="58" fill="rgb(170, 185, 202)" textLength="20" lengthAdjust="spacingAndGlyphs">16</text>
+<text x="700" y="58" fill="rgb(170, 185, 202)" textLength="10" lengthAdjust="spacingAndGlyphs">B</text>
+<text x="720" y="58" fill="rgb(170, 185, 202)" textLength="70" lengthAdjust="spacingAndGlyphs">padding</text>
+<rect x="790" y="42" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="63" width="90" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="90" y="63" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<text x="90" y="79" fill="rgb(137, 157, 179)" textLength="20" lengthAdjust="spacingAndGlyphs">+0</text>
+<rect x="110" y="63" width="70" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="180" y="63" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<text x="180" y="79" fill="rgb(137, 157, 179)" textLength="20" lengthAdjust="spacingAndGlyphs">+1</text>
+<rect x="200" y="63" width="70" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="270" y="63" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<text x="270" y="79" fill="rgb(137, 157, 179)" textLength="20" lengthAdjust="spacingAndGlyphs">+2</text>
+<rect x="290" y="63" width="70" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="360" y="63" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<text x="360" y="79" fill="rgb(137, 157, 179)" textLength="20" lengthAdjust="spacingAndGlyphs">+3</text>
+<rect x="380" y="63" width="70" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="450" y="63" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<text x="450" y="79" fill="rgb(137, 157, 179)" textLength="20" lengthAdjust="spacingAndGlyphs">+4</text>
+<rect x="470" y="63" width="70" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="540" y="63" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<text x="540" y="79" fill="rgb(137, 157, 179)" textLength="20" lengthAdjust="spacingAndGlyphs">+5</text>
+<rect x="560" y="63" width="70" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="630" y="63" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<text x="630" y="79" fill="rgb(137, 157, 179)" textLength="20" lengthAdjust="spacingAndGlyphs">+6</text>
+<rect x="650" y="63" width="80" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="730" y="63" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<text x="730" y="79" fill="rgb(137, 157, 179)" textLength="20" lengthAdjust="spacingAndGlyphs">+7</text>
+<rect x="750" y="63" width="50" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="84" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="10" y="84" width="30" height="21" fill="rgb(16, 21, 29)"/>
+<text x="10" y="100" fill="rgb(170, 185, 202)" textLength="30" lengthAdjust="spacingAndGlyphs">+00</text>
+<rect x="40" y="84" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="60" y="84" width="80" height="21" fill="rgb(100, 221, 196)"/>
+<text x="70" y="100" fill="rgb(11, 22, 34)" font-weight="bold" textLength="60" lengthAdjust="spacingAndGlyphs">active</text>
+<rect x="140" y="84" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="150" y="84" width="270" height="21" fill="rgb(34, 50, 71)"/>
+<text x="150" y="100" fill="rgb(98, 121, 149)" textLength="270" lengthAdjust="spacingAndGlyphs">╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱</text>
+<rect x="420" y="84" width="90" height="21" fill="rgb(34, 50, 71)"/>
+<text x="430" y="100" fill="rgb(230, 237, 245)" font-weight="bold" textLength="30" lengthAdjust="spacingAndGlyphs">pad</text>
+<text x="470" y="100" fill="rgb(230, 237, 245)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">7</text>
+<text x="490" y="100" fill="rgb(230, 237, 245)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">B</text>
+<rect x="510" y="84" width="270" height="21" fill="rgb(34, 50, 71)"/>
+<text x="510" y="100" fill="rgb(98, 121, 149)" textLength="270" lengthAdjust="spacingAndGlyphs">╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱</text>
+<rect x="780" y="84" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="105" width="800" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="126" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="10" y="126" width="30" height="21" fill="rgb(16, 21, 29)"/>
+<text x="10" y="142" fill="rgb(170, 185, 202)" textLength="30" lengthAdjust="spacingAndGlyphs">+08</text>
+<rect x="40" y="126" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="60" y="126" width="320" height="21" fill="rgb(129, 183, 255)"/>
+<rect x="380" y="126" width="80" height="21" fill="rgb(129, 183, 255)"/>
+<text x="390" y="142" fill="rgb(11, 22, 34)" font-weight="bold" textLength="20" lengthAdjust="spacingAndGlyphs">id</text>
+<text x="420" y="142" fill="rgb(11, 22, 34)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">8</text>
+<text x="440" y="142" fill="rgb(11, 22, 34)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">B</text>
+<rect x="460" y="126" width="320" height="21" fill="rgb(129, 183, 255)"/>
+<rect x="780" y="126" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="147" width="800" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="168" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="10" y="168" width="30" height="21" fill="rgb(16, 21, 29)"/>
+<text x="10" y="184" fill="rgb(170, 185, 202)" textLength="30" lengthAdjust="spacingAndGlyphs">+16</text>
+<rect x="40" y="168" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="60" y="168" width="30" height="21" fill="rgb(195, 165, 255)"/>
+<rect x="90" y="168" width="100" height="21" fill="rgb(195, 165, 255)"/>
+<text x="100" y="184" fill="rgb(11, 22, 34)" font-weight="bold" textLength="40" lengthAdjust="spacingAndGlyphs">life</text>
+<text x="150" y="184" fill="rgb(11, 22, 34)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">2</text>
+<text x="170" y="184" fill="rgb(11, 22, 34)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">B</text>
+<rect x="190" y="168" width="40" height="21" fill="rgb(195, 165, 255)"/>
+<rect x="230" y="168" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="240" y="168" width="40" height="21" fill="rgb(34, 50, 71)"/>
+<text x="240" y="184" fill="rgb(98, 121, 149)" textLength="40" lengthAdjust="spacingAndGlyphs">╱╱╱╱</text>
+<rect x="280" y="168" width="90" height="21" fill="rgb(34, 50, 71)"/>
+<text x="290" y="184" fill="rgb(230, 237, 245)" font-weight="bold" textLength="30" lengthAdjust="spacingAndGlyphs">pad</text>
+<text x="330" y="184" fill="rgb(230, 237, 245)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">2</text>
+<text x="350" y="184" fill="rgb(230, 237, 245)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">B</text>
+<rect x="370" y="168" width="40" height="21" fill="rgb(34, 50, 71)"/>
+<text x="370" y="184" fill="rgb(98, 121, 149)" textLength="40" lengthAdjust="spacingAndGlyphs">╱╱╱╱</text>
+<rect x="410" y="168" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="420" y="168" width="10" height="21" fill="rgb(255, 205, 119)"/>
+<text x="420" y="184" fill="rgb(11, 22, 34)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">[</text>
+<rect x="430" y="168" width="110" height="21" fill="rgb(255, 205, 119)"/>
+<rect x="540" y="168" width="110" height="21" fill="rgb(255, 205, 119)"/>
+<text x="550" y="184" fill="rgb(11, 22, 34)" font-weight="bold" textLength="50" lengthAdjust="spacingAndGlyphs">speed</text>
+<text x="610" y="184" fill="rgb(11, 22, 34)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">4</text>
+<text x="630" y="184" fill="rgb(11, 22, 34)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">B</text>
+<rect x="650" y="168" width="120" height="21" fill="rgb(255, 205, 119)"/>
+<rect x="770" y="168" width="10" height="21" fill="rgb(255, 205, 119)"/>
+<text x="770" y="184" fill="rgb(11, 22, 34)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">]</text>
+<rect x="780" y="168" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="189" width="800" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="210" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="10" y="210" width="30" height="21" fill="rgb(16, 21, 29)"/>
+<text x="10" y="226" fill="rgb(170, 185, 202)" textLength="30" lengthAdjust="spacingAndGlyphs">+24</text>
+<rect x="40" y="210" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="60" y="210" width="10" height="21" fill="rgb(246, 150, 181)"/>
+<rect x="70" y="210" width="60" height="21" fill="rgb(246, 150, 181)"/>
+<text x="80" y="226" fill="rgb(11, 22, 34)" font-weight="bold" textLength="40" lengthAdjust="spacingAndGlyphs">kind</text>
+<rect x="130" y="210" width="10" height="21" fill="rgb(246, 150, 181)"/>
+<rect x="140" y="210" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="150" y="210" width="240" height="21" fill="rgb(34, 50, 71)"/>
+<text x="150" y="226" fill="rgb(98, 121, 149)" textLength="240" lengthAdjust="spacingAndGlyphs">╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲</text>
+<rect x="390" y="210" width="140" height="21" fill="rgb(34, 50, 71)"/>
+<text x="400" y="226" fill="rgb(230, 237, 245)" font-weight="bold" textLength="40" lengthAdjust="spacingAndGlyphs">tail</text>
+<text x="450" y="226" fill="rgb(230, 237, 245)" font-weight="bold" textLength="30" lengthAdjust="spacingAndGlyphs">pad</text>
+<text x="490" y="226" fill="rgb(230, 237, 245)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">7</text>
+<text x="510" y="226" fill="rgb(230, 237, 245)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">B</text>
+<rect x="530" y="210" width="250" height="21" fill="rgb(34, 50, 71)"/>
+<text x="530" y="226" fill="rgb(98, 121, 149)" textLength="250" lengthAdjust="spacingAndGlyphs">╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲╲</text>
+<rect x="780" y="210" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="231" width="800" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="252" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="10" y="252" width="90" height="21" fill="rgb(16, 21, 29)"/>
+<text x="10" y="268" fill="rgb(104, 227, 185)" font-weight="bold" textLength="90" lengthAdjust="spacingAndGlyphs">Reordered</text>
+<rect x="100" y="252" width="380" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="480" y="252" width="310" height="21" fill="rgb(16, 21, 29)"/>
+<text x="480" y="268" fill="rgb(104, 227, 185)" textLength="20" lengthAdjust="spacingAndGlyphs">16</text>
+<text x="510" y="268" fill="rgb(104, 227, 185)" textLength="10" lengthAdjust="spacingAndGlyphs">B</text>
+<text x="540" y="268" fill="rgb(104, 227, 185)" textLength="10" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="570" y="268" fill="rgb(104, 227, 185)" textLength="50" lengthAdjust="spacingAndGlyphs">align</text>
+<text x="630" y="268" fill="rgb(104, 227, 185)" textLength="10" lengthAdjust="spacingAndGlyphs">8</text>
+<text x="660" y="268" fill="rgb(104, 227, 185)" textLength="10" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="690" y="268" fill="rgb(104, 227, 185)" textLength="20" lengthAdjust="spacingAndGlyphs">no</text>
+<text x="720" y="268" fill="rgb(104, 227, 185)" textLength="70" lengthAdjust="spacingAndGlyphs">padding</text>
+<rect x="790" y="252" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="273" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="10" y="273" width="30" height="21" fill="rgb(16, 21, 29)"/>
+<text x="10" y="289" fill="rgb(170, 185, 202)" textLength="30" lengthAdjust="spacingAndGlyphs">+00</text>
+<rect x="40" y="273" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="60" y="273" width="320" height="21" fill="rgb(129, 183, 255)"/>
+<rect x="380" y="273" width="80" height="21" fill="rgb(129, 183, 255)"/>
+<text x="390" y="289" fill="rgb(11, 22, 34)" font-weight="bold" textLength="20" lengthAdjust="spacingAndGlyphs">id</text>
+<text x="420" y="289" fill="rgb(11, 22, 34)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">8</text>
+<text x="440" y="289" fill="rgb(11, 22, 34)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">B</text>
+<rect x="460" y="273" width="320" height="21" fill="rgb(129, 183, 255)"/>
+<rect x="780" y="273" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="294" width="800" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="315" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="10" y="315" width="30" height="21" fill="rgb(16, 21, 29)"/>
+<text x="10" y="331" fill="rgb(170, 185, 202)" textLength="30" lengthAdjust="spacingAndGlyphs">+08</text>
+<rect x="40" y="315" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="60" y="315" width="10" height="21" fill="rgb(255, 205, 119)"/>
+<text x="60" y="331" fill="rgb(11, 22, 34)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">[</text>
+<rect x="70" y="315" width="110" height="21" fill="rgb(255, 205, 119)"/>
+<rect x="180" y="315" width="110" height="21" fill="rgb(255, 205, 119)"/>
+<text x="190" y="331" fill="rgb(11, 22, 34)" font-weight="bold" textLength="50" lengthAdjust="spacingAndGlyphs">speed</text>
+<text x="250" y="331" fill="rgb(11, 22, 34)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">4</text>
+<text x="270" y="331" fill="rgb(11, 22, 34)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">B</text>
+<rect x="290" y="315" width="110" height="21" fill="rgb(255, 205, 119)"/>
+<rect x="400" y="315" width="10" height="21" fill="rgb(255, 205, 119)"/>
+<text x="400" y="331" fill="rgb(11, 22, 34)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">]</text>
+<rect x="410" y="315" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="420" y="315" width="30" height="21" fill="rgb(195, 165, 255)"/>
+<rect x="450" y="315" width="100" height="21" fill="rgb(195, 165, 255)"/>
+<text x="460" y="331" fill="rgb(11, 22, 34)" font-weight="bold" textLength="40" lengthAdjust="spacingAndGlyphs">life</text>
+<text x="510" y="331" fill="rgb(11, 22, 34)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">2</text>
+<text x="530" y="331" fill="rgb(11, 22, 34)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">B</text>
+<rect x="550" y="315" width="40" height="21" fill="rgb(195, 165, 255)"/>
+<rect x="590" y="315" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="600" y="315" width="80" height="21" fill="rgb(100, 221, 196)"/>
+<text x="610" y="331" fill="rgb(11, 22, 34)" font-weight="bold" textLength="60" lengthAdjust="spacingAndGlyphs">active</text>
+<rect x="680" y="315" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="690" y="315" width="10" height="21" fill="rgb(246, 150, 181)"/>
+<rect x="700" y="315" width="60" height="21" fill="rgb(246, 150, 181)"/>
+<text x="710" y="331" fill="rgb(11, 22, 34)" font-weight="bold" textLength="40" lengthAdjust="spacingAndGlyphs">kind</text>
+<rect x="760" y="315" width="20" height="21" fill="rgb(246, 150, 181)"/>
+<rect x="780" y="315" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="336" width="800" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="357" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="10" y="357" width="10" height="21" fill="rgb(34, 50, 71)"/>
+<text x="10" y="373" fill="rgb(255, 205, 119)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">›</text>
+<rect x="20" y="357" width="10" height="21" fill="rgb(34, 50, 71)"/>
+<rect x="30" y="357" width="50" height="21" fill="rgb(34, 50, 71)"/>
+<text x="30" y="373" fill="rgb(170, 185, 202)" textLength="50" lengthAdjust="spacingAndGlyphs">float</text>
+<rect x="80" y="357" width="10" height="21" fill="rgb(34, 50, 71)"/>
+<rect x="90" y="357" width="50" height="21" fill="rgb(34, 50, 71)"/>
+<text x="90" y="373" fill="rgb(255, 205, 119)" font-weight="bold" textLength="50" lengthAdjust="spacingAndGlyphs">speed</text>
+<rect x="140" y="357" width="540" height="21" fill="rgb(34, 50, 71)"/>
+<text x="160" y="373" fill="rgb(230, 237, 245)" textLength="10" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="190" y="373" fill="rgb(230, 237, 245)" textLength="10" lengthAdjust="spacingAndGlyphs">4</text>
+<text x="210" y="373" fill="rgb(230, 237, 245)" textLength="10" lengthAdjust="spacingAndGlyphs">B</text>
+<text x="240" y="373" fill="rgb(230, 237, 245)" textLength="10" lengthAdjust="spacingAndGlyphs">│</text>
+<text x="270" y="373" fill="rgb(230, 237, 245)" textLength="60" lengthAdjust="spacingAndGlyphs">offset</text>
+<text x="340" y="373" fill="rgb(230, 237, 245)" textLength="30" lengthAdjust="spacingAndGlyphs">+20</text>
+<text x="380" y="373" fill="rgb(230, 237, 245)" textLength="10" lengthAdjust="spacingAndGlyphs">→</text>
+<text x="400" y="373" fill="rgb(230, 237, 245)" textLength="20" lengthAdjust="spacingAndGlyphs">+8</text>
+<rect x="680" y="357" width="100" height="21" fill="rgb(34, 50, 71)"/>
+<text x="680" y="373" fill="rgb(104, 227, 185)" font-weight="bold" textLength="50" lengthAdjust="spacingAndGlyphs">saves</text>
+<text x="740" y="373" fill="rgb(104, 227, 185)" font-weight="bold" textLength="20" lengthAdjust="spacingAndGlyphs">16</text>
+<text x="770" y="373" fill="rgb(104, 227, 185)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">B</text>
+<rect x="780" y="357" width="10" height="21" fill="rgb(34, 50, 71)"/>
+<rect x="790" y="357" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="378" width="800" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="399" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="10" y="399" width="130" height="21" fill="rgb(16, 21, 29)"/>
+<text x="10" y="415" fill="rgb(129, 183, 255)" font-weight="bold" textLength="50" lengthAdjust="spacingAndGlyphs">Whole</text>
+<text x="70" y="415" fill="rgb(129, 183, 255)" font-weight="bold" textLength="70" lengthAdjust="spacingAndGlyphs">objects</text>
+<rect x="140" y="399" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="160" y="399" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<text x="160" y="415" fill="rgb(55, 73, 93)" textLength="10" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="170" y="399" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="180" y="399" width="30" height="21" fill="rgb(16, 21, 29)"/>
+<text x="180" y="415" fill="rgb(129, 183, 255)" font-weight="bold" textLength="30" lengthAdjust="spacingAndGlyphs">[v]</text>
+<rect x="210" y="399" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="220" y="399" width="130" height="21" fill="rgb(16, 21, 29)"/>
+<text x="220" y="415" fill="rgb(170, 185, 202)" textLength="40" lengthAdjust="spacingAndGlyphs">SIMD</text>
+<text x="270" y="415" fill="rgb(170, 185, 202)" textLength="30" lengthAdjust="spacingAndGlyphs">256</text>
+<text x="310" y="415" fill="rgb(170, 185, 202)" textLength="40" lengthAdjust="spacingAndGlyphs">bits</text>
+<rect x="350" y="399" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="360" y="399" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<text x="360" y="415" fill="rgb(55, 73, 93)" textLength="10" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="370" y="399" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="380" y="399" width="30" height="21" fill="rgb(16, 21, 29)"/>
+<text x="380" y="415" fill="rgb(129, 183, 255)" font-weight="bold" textLength="30" lengthAdjust="spacingAndGlyphs">[c]</text>
+<rect x="410" y="399" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="420" y="399" width="150" height="21" fill="rgb(16, 21, 29)"/>
+<text x="420" y="415" fill="rgb(170, 185, 202)" textLength="50" lengthAdjust="spacingAndGlyphs">Cache</text>
+<text x="480" y="415" fill="rgb(170, 185, 202)" textLength="40" lengthAdjust="spacingAndGlyphs">line</text>
+<text x="530" y="415" fill="rgb(170, 185, 202)" textLength="20" lengthAdjust="spacingAndGlyphs">64</text>
+<text x="560" y="415" fill="rgb(170, 185, 202)" textLength="10" lengthAdjust="spacingAndGlyphs">B</text>
+<rect x="570" y="399" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="590" y="399" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<text x="590" y="415" fill="rgb(55, 73, 93)" textLength="10" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="600" y="399" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="620" y="399" width="30" height="21" fill="rgb(16, 21, 29)"/>
+<text x="620" y="415" fill="rgb(129, 183, 255)" font-weight="bold" textLength="30" lengthAdjust="spacingAndGlyphs">[p]</text>
+<rect x="650" y="399" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="660" y="399" width="100" height="21" fill="rgb(16, 21, 29)"/>
+<text x="660" y="415" fill="rgb(170, 185, 202)" textLength="40" lengthAdjust="spacingAndGlyphs">Page</text>
+<text x="710" y="415" fill="rgb(170, 185, 202)" textLength="10" lengthAdjust="spacingAndGlyphs">4</text>
+<text x="730" y="415" fill="rgb(170, 185, 202)" textLength="30" lengthAdjust="spacingAndGlyphs">KiB</text>
+<rect x="760" y="399" width="40" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="420" width="160" height="21" fill="rgb(16, 21, 29)"/>
+<text x="10" y="436" fill="rgb(230, 237, 245)" textLength="80" lengthAdjust="spacingAndGlyphs">Declared</text>
+<rect x="160" y="420" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<text x="160" y="436" fill="rgb(55, 73, 93)" textLength="10" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="170" y="420" width="190" height="21" fill="rgb(16, 21, 29)"/>
+<text x="260" y="436" fill="rgb(230, 237, 245)" textLength="10" lengthAdjust="spacingAndGlyphs">1</text>
+<rect x="360" y="420" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<text x="360" y="436" fill="rgb(55, 73, 93)" textLength="10" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="370" y="420" width="220" height="21" fill="rgb(16, 21, 29)"/>
+<text x="470" y="436" fill="rgb(230, 237, 245)" textLength="10" lengthAdjust="spacingAndGlyphs">2</text>
+<rect x="590" y="420" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<text x="590" y="436" fill="rgb(55, 73, 93)" textLength="10" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="600" y="420" width="200" height="21" fill="rgb(16, 21, 29)"/>
+<text x="680" y="436" fill="rgb(230, 237, 245)" textLength="30" lengthAdjust="spacingAndGlyphs">128</text>
+<rect x="0" y="441" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="10" y="441" width="90" height="21" fill="rgb(16, 21, 29)"/>
+<text x="10" y="457" fill="rgb(104, 227, 185)" font-weight="bold" textLength="90" lengthAdjust="spacingAndGlyphs">Reordered</text>
+<rect x="100" y="441" width="60" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="160" y="441" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<text x="160" y="457" fill="rgb(55, 73, 93)" textLength="10" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="170" y="441" width="90" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="260" y="441" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<text x="260" y="457" fill="rgb(104, 227, 185)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">2</text>
+<rect x="270" y="441" width="90" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="360" y="441" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<text x="360" y="457" fill="rgb(55, 73, 93)" textLength="10" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="370" y="441" width="100" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="470" y="441" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<text x="470" y="457" fill="rgb(104, 227, 185)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">4</text>
+<rect x="480" y="441" width="110" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="590" y="441" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<text x="590" y="457" fill="rgb(55, 73, 93)" textLength="10" lengthAdjust="spacingAndGlyphs">│</text>
+<rect x="600" y="441" width="80" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="680" y="441" width="30" height="21" fill="rgb(16, 21, 29)"/>
+<text x="680" y="457" fill="rgb(104, 227, 185)" font-weight="bold" textLength="30" lengthAdjust="spacingAndGlyphs">256</text>
+<rect x="710" y="441" width="90" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="462" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="10" y="462" width="780" height="21" fill="rgb(16, 21, 29)"/>
+<text x="10" y="478" fill="rgb(55, 73, 93)" textLength="780" lengthAdjust="spacingAndGlyphs">──────────────────────────────────────────────────────────────────────────────</text>
+<rect x="790" y="462" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="0" y="483" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="10" y="483" width="160" height="21" fill="rgb(34, 50, 71)"/>
+<text x="10" y="499" fill="rgb(104, 227, 185)" font-weight="bold" textLength="30" lengthAdjust="spacingAndGlyphs">[r]</text>
+<text x="50" y="499" fill="rgb(104, 227, 185)" font-weight="bold" textLength="70" lengthAdjust="spacingAndGlyphs">Reorder</text>
+<text x="130" y="499" fill="rgb(104, 227, 185)" font-weight="bold" textLength="40" lengthAdjust="spacingAndGlyphs">type</text>
+<rect x="170" y="483" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="180" y="483" width="200" height="21" fill="rgb(34, 50, 71)"/>
+<text x="180" y="499" fill="rgb(129, 183, 255)" font-weight="bold" textLength="80" lengthAdjust="spacingAndGlyphs">[Ctrl+R]</text>
+<text x="270" y="499" fill="rgb(129, 183, 255)" font-weight="bold" textLength="70" lengthAdjust="spacingAndGlyphs">Reorder</text>
+<text x="350" y="499" fill="rgb(129, 183, 255)" font-weight="bold" textLength="30" lengthAdjust="spacingAndGlyphs">all</text>
+<rect x="380" y="483" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="390" y="483" width="100" height="21" fill="rgb(34, 50, 71)"/>
+<text x="390" y="499" fill="rgb(195, 165, 255)" font-weight="bold" textLength="30" lengthAdjust="spacingAndGlyphs">[h]</text>
+<text x="430" y="499" fill="rgb(195, 165, 255)" font-weight="bold" textLength="60" lengthAdjust="spacingAndGlyphs">Reload</text>
+<rect x="490" y="483" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="500" y="483" width="40" height="21" fill="rgb(16, 21, 29)"/>
+<text x="500" y="499" fill="rgb(104, 227, 185)" font-weight="bold" textLength="40" lengthAdjust="spacingAndGlyphs">↑↓←→</text>
+<rect x="540" y="483" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="550" y="483" width="80" height="21" fill="rgb(16, 21, 29)"/>
+<text x="550" y="499" fill="rgb(170, 185, 202)" textLength="80" lengthAdjust="spacingAndGlyphs">navigate</text>
+<rect x="630" y="483" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="650" y="483" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<text x="650" y="499" fill="rgb(104, 227, 185)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">?</text>
+<rect x="660" y="483" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="670" y="483" width="40" height="21" fill="rgb(16, 21, 29)"/>
+<text x="670" y="499" fill="rgb(170, 185, 202)" textLength="40" lengthAdjust="spacingAndGlyphs">help</text>
+<rect x="710" y="483" width="20" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="730" y="483" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<text x="730" y="499" fill="rgb(104, 227, 185)" font-weight="bold" textLength="10" lengthAdjust="spacingAndGlyphs">q</text>
+<rect x="740" y="483" width="10" height="21" fill="rgb(16, 21, 29)"/>
+<rect x="750" y="483" width="40" height="21" fill="rgb(16, 21, 29)"/>
+<text x="750" y="499" fill="rgb(170, 185, 202)" textLength="40" lengthAdjust="spacingAndGlyphs">quit</text>
+<rect x="790" y="483" width="10" height="21" fill="rgb(16, 21, 29)"/>
+</svg>

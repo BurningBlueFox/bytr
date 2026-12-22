@@ -1,0 +1,8 @@
+[
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-alt-m": ["task::Spawn", { "task_name": "Bytr: inspect at cursor", "reveal_target": "center" }]
+    }
+  }
+]

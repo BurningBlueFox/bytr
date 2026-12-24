@@ -40,14 +40,21 @@ jobs:
       - name: Install Windows LLVM development archive
         if: runner.os == 'Windows'
         shell: pwsh
+        timeout-minutes: 15
         run: |
           $name = 'clang+llvm-22.1.3-x86_64-pc-windows-msvc'
           $archive = "$env:RUNNER_TEMP\llvm.tar.xz"
           curl.exe -fL --retry 3 "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.3/$name.tar.xz" -o $archive
+          if ($LASTEXITCODE) { throw 'LLVM download failed' }
+
+          Write-Host "Checking SHA-256 for $name.tar.xz"
           if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne 'f2d7d200f72c83880aa2c1c00f6b6a67d0ea607ea663dafbd0cb2db6e2819ed0') {
             throw 'LLVM archive checksum mismatch'
           }
-          tar -xf $archive -C $env:RUNNER_TEMP
+
+          # Use Python's XZ support to avoid relying on the runner's tar.exe.
+          Write-Host "Extracting $name.tar.xz"
+          python -I -m tarfile --filter data -e $archive $env:RUNNER_TEMP
           if ($LASTEXITCODE) { throw 'LLVM extraction failed' }
           "LLVM_ROOT=$env:RUNNER_TEMP\$name" >> $env:GITHUB_ENV
       - run: cmake --preset ${{ matrix.preset }}

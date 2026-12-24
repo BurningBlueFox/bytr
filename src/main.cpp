@@ -54,10 +54,13 @@ constexpr auto help = R"(Bytr  /  compile-time C++ memory layout explorer
 
   bytr HEADER [--record NAME] [--field MEMBER] [-- FLAGS...]
   bytr index --build-dir build [--map NAME=ARG_SUBSTRING]...
-  bytr [NAME | --at FILE:ROW:COLUMN] [--config NAME] [--root DIR]
+  bytr [NAME | --at FILE:ROW:COLUMN] [--config NAME] [--root DIR] [--build-dir DIR]
   bytr -optimize [--dry-run] [--build-dir DIR | HEADER [-- FLAGS...]]
 
+On first launch, press Enter to index the project and open it.
 Coordinates are one-based rows and UTF-8 byte columns in saved files.
+
+--build-dir DIR  read compile_commands.json from DIR
 -optimize        rewrite eligible records in place and log results
 --dry-run        preview -optimize without writing sources
 --plain          print once, no escapes (automatic when redirected)
@@ -91,6 +94,10 @@ struct Options {
     View view;
     bool optimize = false, dryRun = false;
     bool list = false, warm = false, watch = false, plain = false, color = false;
+
+    bool interactive() const {
+        return !optimize && !list && !warm && !watch && !req.index && !plain && !color && Terminal::available();
+    }
 };
 Options parse(int argc, char** argv) {
     Options o;
@@ -166,6 +173,54 @@ Options parse(int argc, char** argv) {
     return o;
 }
 
+std::pair<int, int> viewport(Terminal& term) {
+    auto [cols, rows] = term.size();
+    return {std::min(cols, 160), std::min(rows, 60)};
+}
+
+// Keep the first-run prompt and browser on the same terminal screen.
+struct Display {
+    Frame displayed;
+
+    bool resized(int w, int h) const { return displayed.w != w || displayed.h != h; }
+    void draw(Frame next) {
+        bool full = resized(next.w, next.h);
+        auto content = next.encode(full ? nullptr : &displayed);
+        if (!content.empty()) {
+            // Build the entire update before writing. Terminals supporting
+            // synchronized output present all changed runs together.
+            string output = "\033[?2026h";
+            if (full) output += "\033[H\033[2J";
+            output += content;
+            output += "\033[0m\033[?2026l";
+            std::cout << output << std::flush;
+        }
+        displayed = std::move(next);
+    }
+    void progress(string_view text) {
+        std::cout << "\033[H\033[2K › bytr   " << text << std::flush;
+        // The temporary banner overwrote the first row outside the frame.
+        for (int i = 0; i < displayed.w; ++i) displayed.cells[i].ch.clear();
+    }
+    bool confirmIndex(Terminal& term, const string& database, bool color) {
+        auto path = pathText(nativePath(database).lexically_relative(fs::current_path()));
+        if (path.empty()) path = database;
+        while (!interrupted()) {
+            auto [w, h] = viewport(term);
+            if (resized(w, h)) draw(indexPrompt(path, w, h, color, false));
+            int key = term.readKey(120);
+            if (key == 27 || key == 'q' || key == 'n' || key == 'N' || key == 3 || key == 4) return false;
+            if (w >= 44 && h >= 8 && (key == '\r' || key == '\n' || key == 'y' || key == 'Y')) {
+                auto busy = indexPrompt(path, w, h, color, true);
+                std::cout << busy.encode(&displayed) << "\033[0m" << std::flush;
+                displayed = std::move(busy);
+                return true;
+            }
+        }
+        return false;
+    }
+};
+
 struct State {
     View view;
     unsigned id = 0;
@@ -198,7 +253,7 @@ class Session {
     const Options& opt;
     State s;
     vector<State> history;
-    Frame displayed;
+    Display display;
     bool showHelp = false;
     std::optional<string> reloadError;
     struct Review {
@@ -252,11 +307,6 @@ class Session {
         filter();
         s.focus(id);
     }
-    void progress(string_view text) {
-        std::cout << "\033[H\033[2K › bytr   " << text << std::flush;
-        // The temporary banner overwrote the first row outside the frame.
-        for (int i = 0; i < displayed.w; ++i) displayed.cells[i].ch.clear();
-    }
     void planEdits(bool all) {
         auto& page = preview.emplace(all);
         try {
@@ -265,7 +315,7 @@ class Session {
                 if (s.picking && s.matches.empty()) throw runtime_error("Select a type first.");
                 recordId = s.picking ? s.matches[s.row].id : s.id;
             }
-            progress("Checking edits with Clang…");
+            display.progress("Checking edits with Clang…");
             page.plan = planOptimization(index, {}, recordId);
         } catch (const std::exception& e) { page.error = e.what(); }
     }
@@ -345,7 +395,7 @@ class Session {
         if ((c == '\r' || c == '\n') && page.canApply()) {
             page.scroll = 0;
             try {
-                progress("Applying edits and reloading…");
+                display.progress("Applying edits and reloading…");
                 page.plan.apply(index);
                 reload(ReloadMode::freshSearch);
             } catch (const std::exception& e) {
@@ -378,7 +428,8 @@ class Session {
         return true;
     }
 public:
-    Session(Index& idx, const Options& options) : index(idx), opt(options) {
+    Session(Index& idx, const Options& options, Display screen = {})
+        : index(idx), opt(options), display(std::move(screen)) {
         if (!index.size()) throw runtime_error("No named C++ record definitions");
         s.view = opt.view;
         if (opt.at.line) {
@@ -425,21 +476,10 @@ public:
         return picker(s.query, visible, s.row - start, n, n ? &index.load(s.matches[s.row].id) : nullptr, w, h, color, s.editing);
     }
     void draw(int w, int h, bool color, bool dirty) {
-        bool full = displayed.w != w || displayed.h != h;
-        if (!dirty && !full) return;
+        if (!dirty && !display.resized(w, h)) return;
         auto next = frame(w, h, color);
         if (reloadError && w >= 44 && h >= 8) next.reloadStatus(*reloadError);
-        auto content = next.encode(full ? nullptr : &displayed);
-        if (!content.empty()) {
-            // Build the entire update before writing. Terminals supporting
-            // synchronized output present all changed runs together.
-            string output = "\033[?2026h";
-            if (full) output += "\033[H\033[2J";
-            output += content;
-            output += "\033[0m\033[?2026l";
-            std::cout << output << std::flush;
-        }
-        displayed = std::move(next);
+        display.draw(std::move(next));
     }
     bool navigation(int c) const {
         // Review scrolling clamps its position at paint time.
@@ -462,7 +502,7 @@ public:
         if (c == '?' && !s.editing) { showHelp = !showHelp; return true; }
         if (showHelp) { showHelp = false; return true; }
         if (c == 'h' && !s.editing) {
-            progress("Reloading…");
+            display.progress("Reloading…");
             try { reload(ReloadMode::keepSelection); reloadError.emplace(); }
             catch (const std::exception& e) { reloadError = e.what(); }
             return true;
@@ -505,14 +545,10 @@ public:
         return true;
     }
 };
-void interactive(Session& ui) {
-    auto* termName = std::getenv("TERM");
-    bool color = !std::getenv("NO_COLOR") && (!termName || string_view(termName) != "dumb");
-    Terminal term;
+void interactive(Session& ui, Terminal& term, bool color) {
     bool dirty = true;
     while (!interrupted()) {
-        auto [cols, rows] = term.size();
-        int w = std::min(cols, 160), h = std::min(rows, 60);
+        auto [w, h] = viewport(term);
         ui.draw(w, h, color, dirty);
         dirty = false;
         // Drain short bursts of queued navigation without waiting for more
@@ -528,6 +564,38 @@ void interactive(Session& ui) {
         }
     }
 }
+
+void browse(const Options& o, bool retry) {
+    Display display;
+    std::optional<Terminal> term;
+    std::optional<Index> opened;
+    auto* termName = std::getenv("TERM");
+    bool color = !std::getenv("NO_COLOR") && (!termName || string_view(termName) != "dumb");
+    try {
+        opened.emplace(o.req, retry);
+    } catch (const IndexRequired& missing) {
+        if (!display.confirmIndex(term.emplace(), missing.database, color)) return;
+        // Opt in for this open only. Keep the original query and launch mode.
+        auto request = o.req;
+        request.buildDir = pathText(nativePath(missing.database).parent_path());
+        request.index = true;
+        request.captureDiagnostics = true;
+        opened.emplace(request, retry);
+    }
+    Session ui(*opened, o, std::move(display));
+    // On first launch the prompt is already on screen. Keep the cache
+    // report in the shell, outside the interactive frames.
+    string deferredReport;
+    if (o.req.info) {
+        if (term) deferredReport = opened->report();
+        else std::cerr << opened->report();
+    }
+    if (!term) term.emplace();
+    interactive(ui, *term, color);
+    term.reset();
+    if (!deferredReport.empty()) std::cerr << deferredReport;
+}
+
 void optimize(Index& index, const Options& o) {
     auto plan = planOptimization(index, o.req.header);
     if (!o.dryRun) plan.apply(index);
@@ -562,6 +630,7 @@ void optimize(Index& index, const Options& o) {
     if (changed) std::cout << "Review ABI, initialization order and serialization before shipping.\n";
 }
 void run(const Options& o, bool retry) {
+    if (o.interactive()) return browse(o, retry);
     Index index(o.req, retry);
     if (o.optimize) {
         index.validateAll();
@@ -594,8 +663,7 @@ void run(const Options& o, bool retry) {
     }
     Session ui(index, o);
     if (o.req.info) std::cerr << index.report();
-    if (!o.plain && !o.color && Terminal::available()) interactive(ui);
-    else std::cout << ui.frame(108, 24, o.color && !o.plain).encode() << (o.color && !o.plain ? "\033[0m" : "") << '\n';
+    std::cout << ui.frame(108, 24, o.color && !o.plain).encode() << (o.color && !o.plain ? "\033[0m" : "") << '\n';
 }
 void launch(const Options& o) {
     try { run(o, false); }

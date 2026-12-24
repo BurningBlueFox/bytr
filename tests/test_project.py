@@ -42,9 +42,16 @@ def check_counts(frame, expected):
 
 
 def sample():
-    assert 'bytr index --build-dir build' in run(fail=True)[1]
+    missing = run(fail=True)[1]
+    assert 'compile_commands.json' in missing and 'CMAKE_EXPORT_COMPILE_COMMANDS=ON' in missing, missing
     for args in (['-S', '.', '-B', 'build', '-DCMAKE_BUILD_TYPE=Release'], ['--build', 'build']):
         subprocess.run(['cmake', *args], check=True, cwd=root, timeout=30)
+    # A redirected first launch must give scripts an actionable error without
+    # waiting for input or silently creating an index.
+    for args in ([], ['--plain'], ['--list'], ['--build-dir', 'build']):
+        log = run(*args, fail=True)[1]
+        assert 'bytr index' in log and 'CMAKE_EXPORT_COMPILE_COMMANDS' not in log, log
+    assert not list(cache.glob('*.idx'))
     log = run('index', '--build-dir', 'build', trace=True)[1]
     assert '4/4 units parsed' in log, log
     if os.name != 'nt':  # The Windows LLVM archive links statically.

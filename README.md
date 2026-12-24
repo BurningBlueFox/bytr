@@ -147,14 +147,15 @@ cmake -S . -B build-bytr -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
 If your project uses generated headers or [C++ modules](docs/guide.md#build-configurations-and-modules), run `cmake --build build-bytr` before indexing.
 
-### 2. Index the project and open Bytr
+### 2. Open Bytr and press Enter to index
 
 ```sh
-bytr index --build-dir build-bytr
 bytr
 ```
 
-For example, if the file is `out/debug/compile_commands.json`, run `bytr index --build-dir out/debug`. Bytr remembers that directory. Next time, run `bytr` from the same project root.
+On the first run, Bytr looks for `compile_commands.json` in `build/`, the project root and `build-bytr/`, in that order. If yours is somewhere else, run `bytr --build-dir out/debug` with the directory that contains it.
+
+At **Index this project?**, check the path and press **Enter** to index and open search, or **Esc** to cancel. Bytr remembers the directory. Next time, run `bytr` from the same project root to go straight to search.
 
 Press `/` and type part of a class or struct name. Use **↑** and **↓** to select a match, then press **Enter** to inspect its layout. Press `h` to reload saved changes, `Esc` to return to search or `q` to quit.
 

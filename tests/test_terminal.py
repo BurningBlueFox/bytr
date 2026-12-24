@@ -22,7 +22,8 @@ from pty_screen import Screen, read_frame
 
 
 @contextmanager
-def terminal(*args, mono=False, exit_key=b'q'):
+def terminal(*args, mono=False, exit_key=b'q', cwd=None):
+    cwd = cwd or root
     master, slave = os.openpty()
     before = termios.tcgetattr(slave)
     screen = None
@@ -32,12 +33,12 @@ def terminal(*args, mono=False, exit_key=b'q'):
         screen = Screen(rows, cols)
         fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack('HHHH', rows, cols, 0, 0))
     size()
-    env = dict(os.environ, TERM='xterm-256color', BYTR_CACHE_DIR=str(root / 'cache'),
+    env = dict(os.environ, TERM='xterm-256color', BYTR_CACHE_DIR=str(cwd / 'cache'),
                PATH=str(root) + os.pathsep + os.environ['PATH'])
     env.pop('NO_COLOR', None)
     if mono:
         env['NO_COLOR'] = '1'
-    p = subprocess.Popen([binary, *args], cwd=root, stdin=slave, stdout=slave, stderr=slave, env=env)
+    p = subprocess.Popen([binary, *args], cwd=cwd, stdin=slave, stdout=slave, stderr=slave, env=env)
 
     def key(k='', text='', *, max_cells=None):
         if k:
@@ -212,6 +213,49 @@ def check_picker_groups():
         assert 'Unoptimized' in compact[2] and 'Optimized ───' in compact[4], compact
         assert 'Zebra' in compact[3] and '› Alpha' in compact[5], compact
         assert '+00' in compact[8], compact  # Keep a preview row below the split.
+
+
+def check_first_run():
+    def project(name, build_dir):
+        folder = root / name
+        build = folder / build_dir
+        build.mkdir(parents=True)
+        (folder / 'widget.cpp').write_text('struct Widget { int value; };\n')
+        command = {'directory': str(folder), 'file': 'widget.cpp',
+                   'arguments': ['clang++', '-std=c++20', '-c', 'widget.cpp']}
+        (build / 'compile_commands.json').write_text(json.dumps([command]))
+        return folder
+
+    folder = project('first run', 'build')
+    with terminal(cwd=folder, exit_key=b'\x1b') as (key, _):
+        prompt = key(text='Index this project?')
+        assert 'build/compile_commands.json' in prompt and 'Enter' in prompt and 'Esc' in prompt, prompt
+    assert not list((folder / 'cache').iterdir())
+
+    with terminal(cwd=folder) as (key, _):
+        key(text='Index this project?')
+        picker = key('\r', 'DEFINITION')
+        assert b'Indexing project' in key.raw
+        assert '› Widget' in picker and 'Index this project?' not in picker, picker
+    with terminal(cwd=folder) as (key, _):
+        assert key(text='DEFINITION') == picker
+
+    # Keep the requested record and custom build directory after accepting.
+    folder = project('named launch', 'out/debug')
+    with terminal('Widget', '--build-dir', 'out/debug', cwd=folder, mono=True) as (key, _):
+        key(text='out/debug/compile_commands.json')
+        assert 'Widget' in key('\r', 'Declared')
+    with terminal(cwd=folder) as (key, _):
+        key(text='› Widget')
+
+    for directory in ('.', 'build-bytr'):
+        folder = project('discover ' + directory, directory)
+        with terminal(cwd=folder) as (key, resize):
+            key(text='Index this project?')
+            resize(8, 44)
+            prompt = key(text=str(Path(directory) / 'compile_commands.json'))
+            assert 'Enter' in prompt and 'Esc' in prompt, prompt
+            key('\r', '› Widget')
 
 
 def check_reload():
@@ -413,6 +457,7 @@ with tempfile.TemporaryDirectory(prefix='bytr tui ') as tmp:
         check(mono)
     check_escape_search()
     check_picker_groups()
+    check_first_run()
     check_reload()
     check_selected_type()
     check_reorder()

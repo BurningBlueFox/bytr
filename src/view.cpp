@@ -468,6 +468,17 @@ Frame message(string_view text, int width, int height, bool color, const Theme& 
     return s;
 }
 
+Frame indexPrompt(string_view database, int width, int height, bool color, bool indexing, const Theme& theme) {
+    if (width < 44 || height < 8) return message("Resize to 44 x 8", width, height, color, theme);
+    Screen s(width, height, color, theme);
+    brand(s);
+    int y = height / 2;
+    s.center(1, y - 2, width - 2, indexing ? "Indexing project…" : "Index this project?", theme.text, true);
+    s.center(1, y, width - 2, fit(clean(database), width - 2, true), theme.accent);
+    if (!indexing) s.center(1, y + 2, width - 2, "Enter  Index and open    Esc  Cancel", theme.primary, true);
+    return s;
+}
+
 int buttonAt(int x, int width, bool reviewing, bool canApply) {
     for (const auto& b : buttons(width, reviewing, canApply, defaultTheme))
         if (x >= b.x && x < b.end()) return b.key;

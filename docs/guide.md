@@ -74,10 +74,10 @@ Preview  1 record in 1 file, 0 unchanged, 0 skipped
 
 ### Browse the sample
 
-The default build exports a compilation database for Bytr and the sample. Index it once, then try a search, a type name or a cursor location.
+The default build exports a compilation database for Bytr and the sample. Press **Enter** on the first launch to index it. After quitting with `q`, try a search, a type name or a cursor location.
 
 ```sh
-./build/bytr index --build-dir build
+./build/bytr
 ./build/bytr demo::
 ./build/bytr bytr::Theme
 ./build/bytr --at sample/Simulate.cpp:4:9 --config Editor
@@ -109,9 +109,12 @@ From your project's root, point Bytr at the directory containing `compile_comman
 
 ```sh
 cmake -S . -B build -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-bytr index --build-dir build
 bytr
 ```
+
+Bytr checks `build/`, the project root and `build-bytr/` for the database, in that order. Use `bytr --build-dir out/debug` to choose another directory. The first time you open the project, press **Enter** to index it and continue to search or **Esc** to cancel. If you started with a type name or `--at`, Bytr opens that result after indexing.
+
+For scripts, use `bytr index --build-dir build` to create the index and exit. Redirected output, `--plain` and `--list` never prompt for input.
 
 Bytr reads saved source and inspects headers through the translation units that include them. Build any generated headers first. Use `bytr -optimize --dry-run` to preview project-wide edits without changing sources.
 

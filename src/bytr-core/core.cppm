@@ -40,6 +40,13 @@ struct Match {
     string_view field;
 };
 struct Stale : std::runtime_error { using std::runtime_error::runtime_error; };
+// A usable compilation database was found, but the caller must opt in to
+// creating the first project index with Request::index.
+struct IndexRequired : std::runtime_error {
+    string database;
+    IndexRequired(const string& path, const string& command)
+        : std::runtime_error("No project index. Run " + command), database(path) {}
+};
 
 class Index {
     struct Impl;

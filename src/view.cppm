@@ -39,6 +39,7 @@ struct Frame {
     string encode(const Frame* previous = nullptr) const;
 };
 Frame message(string_view text, int width, int height, bool color, const Theme& theme = defaultTheme);
+Frame indexPrompt(string_view database, int width, int height, bool color, bool indexing, const Theme& theme = defaultTheme);
 Frame render(const Record&, string_view config, string_view target, const View&, int width, int height, bool color,
              const Theme& theme = defaultTheme);
 Frame picker(string_view query, std::span<const Item> visible, int selected, int total,

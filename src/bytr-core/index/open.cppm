@@ -50,20 +50,28 @@ Project resolveProject(const Request& request, const string& base, const string&
     Project project{request.buildDir, request.maps};
     if (project.directory.empty() && !request.bypass) project.recall(base + ".project", cwd);
     if (project.directory.empty()) {
-        bool atRoot = fs::exists("compile_commands.json") && !fs::exists("build/compile_commands.json");
-        project.directory = atRoot ? "." : "build";
+        project.directory = "build";
+        if (!fs::is_regular_file("build/compile_commands.json")) {
+            if (fs::is_regular_file("compile_commands.json")) project.directory = ".";
+            else if (fs::is_regular_file("build-bytr/compile_commands.json")) project.directory = "build-bytr";
+        }
     }
 
     auto directory = fs::absolute(nativePath(project.directory)).lexically_normal();
     project.directory = pathText(directory);
     snapshot.database = pathText(directory / "compile_commands.json");
     snapshot.databaseStamp = files::stamp(nativePath(snapshot.database));
-    bool needsIndex = !request.index && !request.refresh && !request.bypass;
-    if (!snapshot.databaseStamp || (needsIndex && !fs::exists(nativePath(base + ".project")) &&
-                                   !fs::exists(nativePath(base + ".idx"))))
-        throw std::runtime_error("No project index or compilation database. Run:\n"
-            "  cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON\n"
-            "  bytr index --build-dir build\nExpected: " + snapshot.database);
+    if (!snapshot.databaseStamp || !fs::is_regular_file(nativePath(snapshot.database)))
+        throw std::runtime_error("No compilation database at " + snapshot.database +
+            "\nUse --build-dir DIR containing compile_commands.json or generate one with CMake:\n"
+            "  cmake -S . -B build -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON\n"
+            "  bytr index --build-dir build");
+    if (!request.index && !request.refresh && !request.bypass &&
+        !fs::exists(nativePath(base + ".project")) && !fs::exists(nativePath(base + ".idx"))) {
+        string command = "bytr index";
+        if (!request.buildDir.empty()) command += " --build-dir " + request.buildDir;
+        throw IndexRequired(snapshot.database, command);
+    }
     return project;
 }
 
